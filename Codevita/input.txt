@@ -1,9 +1,0 @@
-5 4
-4 8 3 6 2
-1 2
-2 3
-3 4
-3 5
-```[span_7](start_span)[span_7](end_span)
-
-Ithukku output **`14`** nu varum[span_8](start_span)[span_8](end_span).

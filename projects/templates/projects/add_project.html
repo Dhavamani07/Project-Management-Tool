@@ -1,27 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Project</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f0f4f8;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #173b70;
+            margin-bottom: 25px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #173b70;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #24569a;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #173b70;
+            text-decoration: none;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Add New Project</h1>
+    <div class="container">
+        <h1>Add New Project</h1>
 
-    <form method="POST">
-        {% csrf_token %}
+        <form method="POST">
+            {% csrf_token %}
 
-        <input type="text" name="name"
-               placeholder="Project Name" required>
+            <input type="text" name="name"
+                   placeholder="Project Name" required>
 
-        <br><br>
+            <textarea name="description"
+                      placeholder="Description" required></textarea>
 
-        <textarea name="description"
-                  placeholder="Description" required></textarea>
+            <button type="submit">Add Project</button>
+        </form>
 
-        <br><br>
-
-        <button type="submit">Add Project</button>
-    </form>
-
-    <a href="/">Back to Dashboard</a>
+        <a class="back" href="/">← Back to Dashboard</a>
+    </div>
 </body>
 </html>
